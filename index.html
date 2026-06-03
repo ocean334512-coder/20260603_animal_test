@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제휴 문의</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+            padding: 20px;
+        }
+        .main-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        h1 { color: #333; margin-bottom: 1.5rem; }
+        #image-preview {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            margin: 1rem auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-color: #fafafa;
+        }
+        #image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            border: 2px solid #007bff;
+            color: white;
+            background-color: #007bff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .upload-btn-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        #result-container {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .form-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .disqus-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <h1>동물상 테스트 🐶🐱</h1>
+    <p>사진을 올리면 어떤 동물상인지 알려드려요!</p>
+    
+    <div class="upload-btn-wrapper">
+        <button class="btn">사진 업로드</button>
+        <input type="file" name="file" id="image-input" accept="image/*" onchange="loadFile(event)">
+    </div>
+
+    <div id="image-preview">
+        <span id="placeholder-text">이미지 대기 중...</span>
+    </div>
+
+    <div id="result-container"></div>
+</div>
+
+<div class="form-container">
+    <h2>제휴 문의하기</h2>
+    <form action="https://formspree.io/f/xgobwpny" method="POST">
+        <div class="form-group">
+            <label for="name">성함/업체명</label>
+            <input type="text" id="name" name="name" required placeholder="홍길동">
+        </div>
+        <div class="form-group">
+            <label for="email">이메일 주소</label>
+            <input type="email" id="email" name="_replyto" required placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" required placeholder="문의하실 내용을 입력해주세요."></textarea>
+        </div>
+        <button type="submit">문의 보내기</button>
+    </form>
+</div>
+
+<div class="disqus-container">
+    <div id="disqus_thread"></div>
+</div>
+
+<!-- Teachable Machine 라이브러리 -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+<script>
+    const URL = "https://teachablemachine.withgoogle.com/models/WF2XOuTQD/";
+    let model, maxPredictions;
+
+    // 모델 로드
+    async function init() {
+        const modelURL = URL + "model.json";
+        const metadataURL = URL + "metadata.json";
+        model = await tmImage.load(modelURL, metadataURL);
+        maxPredictions = model.getTotalClasses();
+    }
+
+    init();
+
+    // 이미지 파일 로드 및 미리보기
+    function loadFile(event) {
+        const reader = new FileReader();
+        reader.onload = function() {
+            const preview = document.getElementById('image-preview');
+            preview.innerHTML = `<img id="face-image" src="${reader.result}">`;
+            predict();
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    // 결과 분석
+    async function predict() {
+        const image = document.getElementById("face-image");
+        const prediction = await model.predict(image);
+        
+        prediction.sort((a, b) => b.probability - a.probability);
+        
+        const resultContainer = document.getElementById("result-container");
+        const topResult = prediction[0];
+        const probability = (topResult.probability * 100).toFixed(0);
+        
+        // 클래스 명칭 매핑 (Class 1 -> 강아지, Class 2 -> 고양이)
+        let className = topResult.className;
+        let emoji = '❓';
+        
+        if (className === 'Class 1') {
+            className = '강아지';
+            emoji = '🐶';
+        } else if (className === 'Class 2') {
+            className = '고양이';
+            emoji = '🐱';
+        }
+        
+        resultContainer.innerHTML = `당신은 ${probability}% 확률로 <strong>${className}상</strong>입니다! ${emoji}`;
+    }
+</script>
+
+<script>
+    // Disqus
+    (function() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://product-billver.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+
+</body>
+</html>

@@ -196,8 +196,8 @@
         const reader = new FileReader();
         reader.onload = function() {
             const preview = document.getElementById('image-preview');
-            preview.innerHTML = `<img id="face-image" src="${reader.result}">`;
-            predict();
+            preview.innerHTML = `<img id="face-image" src="${reader.result}" onload="predict()">`;
+            document.getElementById("result-container").innerHTML = "분석 중...";
         };
         reader.readAsDataURL(event.target.files[0]);
     }
@@ -205,7 +205,11 @@
     // 결과 분석
     async function predict() {
         const image = document.getElementById("face-image");
+        if (!model) {
+            await init();
+        }
         const prediction = await model.predict(image);
+        console.log("Raw Prediction:", prediction); // 디버깅용
         
         prediction.sort((a, b) => b.probability - a.probability);
         
@@ -213,14 +217,17 @@
         const topResult = prediction[0];
         const probability = (topResult.probability * 100).toFixed(0);
         
-        // 클래스 명칭 매핑 (Class 1 -> 강아지, Class 2 -> 고양이)
+        // 클래스 명칭 매핑 (데이터셋 레이블에 따라 다를 수 있음)
         let className = topResult.className;
         let emoji = '❓';
         
-        if (className === 'Class 1') {
+        // 대소문자나 공백 등 유연하게 체크
+        const label = className.toLowerCase().trim();
+        
+        if (label.includes('class 1') || label.includes('강아지')) {
             className = '강아지';
             emoji = '🐶';
-        } else if (className === 'Class 2') {
+        } else if (label.includes('class 2') || label.includes('고양이')) {
             className = '고양이';
             emoji = '🐱';
         }

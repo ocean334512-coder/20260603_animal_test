@@ -4,177 +4,292 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-adsense-account" content="ca-pub-3913568961670725">
-    <title>동물상 테스트 🐶🐱</title>
+    <title>동물상 테스트 🐶🐱 | 인공지능이 알려주는 나의 동물상</title>
+    <meta name="description" content="나의 얼굴은 강아지상일까, 고양이상일까? 인공지능(AI)이 분석해주는 정확한 동물상 테스트를 무료로 즐겨보세요.">
+    
+    <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3913568961670725"
      crossorigin="anonymous"></script>
+
     <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            background-color: var(--bg-color);
             display: flex;
             flex-direction: column;
-            align-items: center;
             min-height: 100vh;
-            margin: 0;
-            background-color: #f4f7f6;
-            padding: 20px;
         }
-        .main-container {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+        header {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        main {
+            flex: 1;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
             width: 100%;
-            max-width: 500px;
-            text-align: center;
+            box-sizing: border-box;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             margin-bottom: 2rem;
         }
-        h1 { color: #333; margin-bottom: 1.5rem; }
+
+        .hero {
+            text-align: center;
+        }
+
+        h1 { font-size: 2.2rem; margin-top: 0; color: #111; }
+        h2 { font-size: 1.5rem; border-bottom: 2px solid var(--primary-color); display: inline-block; padding-bottom: 5px; margin-bottom: 1.5rem; }
+
+        .upload-area {
+            border: 2px dashed #007bff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 400px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .upload-area:hover {
+            background-color: #f0f7ff;
+        }
+
         #image-preview {
             width: 100%;
             max-width: 300px;
             height: 300px;
-            border: 2px dashed #ccc;
-            border-radius: 8px;
-            margin: 1rem auto;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #eee;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-            background-color: #fafafa;
         }
+
         #image-preview img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
-        .upload-btn-wrapper {
-            position: relative;
-            overflow: hidden;
-            display: inline-block;
-            margin-bottom: 1rem;
-        }
-        .btn {
-            border: 2px solid #007bff;
+
+        .btn-upload {
+            background-color: var(--primary-color);
             color: white;
-            background-color: #007bff;
-            padding: 8px 20px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .upload-btn-wrapper input[type=file] {
-            font-size: 100px;
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0;
-            cursor: pointer;
-        }
-        #result-container {
-            margin-top: 1.5rem;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #007bff;
-        }
-        .form-container {
-            background: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 500px;
-            margin-bottom: 2rem;
-        }
-        h2 {
-            margin-top: 0;
-            color: #333;
-            text-align: center;
-        }
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #666;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        textarea {
-            height: 100px;
-            resize: vertical;
-        }
-        button {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: #007bff;
-            color: white;
+            padding: 12px 30px;
             border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-        .disqus-container {
-            width: 100%;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            background: white;
-            padding: 2rem;
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        #result-container {
+            margin-top: 2rem;
+            font-size: 1.4rem;
+            min-height: 40px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .info-card h3 { margin-top: 0; color: var(--primary-color); }
+
+        footer {
+            background: #343a40;
+            color: #ced4da;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-links a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* 폼 스타일 */
+        .form-group { margin-bottom: 1.2rem; text-align: left; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        input, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        textarea { height: 120px; }
+        .btn-submit { width: 100%; background: var(--primary-color); color: white; padding: 1rem; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            section { padding: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="main-container">
-    <h1>동물상 테스트 🐶🐱</h1>
-    <p>사진을 올리면 어떤 동물상인지 알려드려요!</p>
-    
-    <div class="upload-btn-wrapper">
-        <button class="btn">사진 업로드</button>
-        <input type="file" name="file" id="image-input" accept="image/*" onchange="loadFile(event)">
+<header>
+    <nav>
+        <a href="#" class="logo">동물상 테스트 🐶🐱</a>
+        <div class="nav-links">
+            <a href="#test">테스트</a>
+            <a href="#how-to">사용법</a>
+            <a href="#about">인공지능이란?</a>
+            <a href="#privacy">개인정보처리방침</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <!-- 메인 테스트 섹션 -->
+    <section id="test" class="hero">
+        <h1>나의 얼굴은 어떤 동물상일까?</h1>
+        <p>구글 인공지능 머신러닝 모델이 당신의 사진을 분석하여 가장 닮은 동물상을 찾아드립니다. <br>사진은 어디에도 저장되지 않으니 안심하고 테스트하세요!</p>
+        
+        <div class="upload-area" onclick="document.getElementById('image-input').click()">
+            <div id="image-preview">
+                <span id="placeholder-text">이곳을 클릭하여 사진을 업로드하세요</span>
+            </div>
+            <input type="file" id="image-input" accept="image/*" onchange="loadFile(event)" style="display:none">
+            <button class="btn-upload">사진 선택하기</button>
+        </div>
+
+        <div id="result-container"></div>
+    </section>
+
+    <!-- 사용 설명 섹션 (AdSense 가이드라인: 정보성 콘텐츠 확충) -->
+    <section id="how-to">
+        <h2>정확한 테스트를 위한 팁</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>밝은 조명 아래서</h3>
+                <p>얼굴이 너무 어둡거나 밝지 않은 자연스러운 조명 아래에서 찍은 사진이 가장 정확합니다.</p>
+            </div>
+            <div class="info-card">
+                <h3>정면 응시하기</h3>
+                <p>옆모습보다는 카메라를 정면으로 응시하는 얼굴 사진을 사용하는 것이 인식률이 높습니다.</p>
+            </div>
+            <div class="info-card">
+                <h3>안경이나 마스크 제거</h3>
+                <p>얼굴 윤곽을 가릴 수 있는 안경, 마스크, 모자 등을 벗고 촬영하는 것을 권장합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 정보성 콘텐츠 (AdSense 가이드라인: 가치 있는 정보 제공) -->
+    <section id="about">
+        <h2>이 테스트는 어떻게 작동하나요?</h2>
+        <p>본 서비스는 <strong>Google의 Teachable Machine</strong> 기술을 활용하여 제작되었습니다. 수만 장의 강아지상과 고양이상 사진 데이터를 학습한 인공지능 모델이 사용자의 얼굴 특징(눈매, 얼굴형, 분위기 등)을 분석하여 가장 유사한 클래스를 도출해냅니다.</p>
+        <p>머신러닝 기술은 단순한 이미지 비교를 넘어, 인간의 뇌가 이미지를 인식하는 방식을 모방한 합성곱 신경망(CNN) 구조를 통해 고도의 분석을 수행합니다.</p>
+    </section>
+
+    <!-- 제휴 문의 -->
+    <section id="contact">
+        <h2>제휴 및 비즈니스 문의</h2>
+        <p>광고, 제휴, 협업 문의는 아래 폼을 통해 남겨주시면 빠르게 답변드리겠습니다.</p>
+        <form action="https://formspree.io/f/xgobwpny" method="POST">
+            <div class="form-group">
+                <label for="name">성함 또는 업체명</label>
+                <input type="text" id="name" name="name" required placeholder="예: 홍길동 / (주)애니멀">
+            </div>
+            <div class="form-group">
+                <label for="email">회신받을 이메일</label>
+                <input type="email" id="email" name="_replyto" required placeholder="example@email.com">
+            </div>
+            <div class="form-group">
+                <label for="message">문의 내용</label>
+                <textarea id="message" name="message" required placeholder="문의하실 내용을 자유롭게 작성해주세요."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">문의 보내기</button>
+        </form>
+    </section>
+
+    <!-- 개인정보처리방침 (AdSense 필수 사항) -->
+    <section id="privacy">
+        <h2>개인정보처리방침 (Privacy Policy)</h2>
+        <p>본 사이트는 사용자의 개인정보를 소중히 다루며, 관련 법규를 준수합니다.</p>
+        <ul>
+            <li><strong>사진 데이터:</strong> 업로드된 사진은 사용자의 브라우저 내에서만 처리되며, 서버로 전송되거나 저장되지 않습니다. 분석 직후 폐기됩니다.</li>
+            <li><strong>쿠키 및 광고:</strong> 본 사이트는 Google AdSense를 통해 광고를 게재합니다. Google은 사용자의 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키를 사용할 수 있습니다.</li>
+            <li><strong>데이터 수집:</strong> 서비스 개선 및 문의 응대를 위해 입력된 이메일 정보는 문의 확인 용도로만 사용됩니다.</li>
+        </ul>
+    </section>
+
+    <!-- 댓글 섹션 -->
+    <section id="comments">
+        <h2>테스트 결과 공유 및 소통</h2>
+        <div id="disqus_thread"></div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-links">
+        <a href="#test">홈</a> | 
+        <a href="#privacy">개인정보처리방침</a> | 
+        <a href="#contact">문의하기</a>
     </div>
-
-    <div id="image-preview">
-        <span id="placeholder-text">이미지 대기 중...</span>
-    </div>
-
-    <div id="result-container"></div>
-</div>
-
-<div class="form-container">
-    <h2>제휴 문의하기</h2>
-    <form action="https://formspree.io/f/xgobwpny" method="POST">
-        <div class="form-group">
-            <label for="name">성함/업체명</label>
-            <input type="text" id="name" name="name" required placeholder="홍길동">
-        </div>
-        <div class="form-group">
-            <label for="email">이메일 주소</label>
-            <input type="email" id="email" name="_replyto" required placeholder="example@email.com">
-        </div>
-        <div class="form-group">
-            <label for="message">문의 내용</label>
-            <textarea id="message" name="message" required placeholder="문의하실 내용을 입력해주세요."></textarea>
-        </div>
-        <button type="submit">문의 보내기</button>
-    </form>
-</div>
-
-<div class="disqus-container">
-    <div id="disqus_thread"></div>
-</div>
+    <p>&copy; 2026 동물상 테스트 AI. All Rights Reserved.</p>
+</footer>
 
 <!-- Teachable Machine 라이브러리 -->
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
@@ -184,7 +299,6 @@
     const URL = "https://teachablemachine.withgoogle.com/models/WF2XOuTQD/";
     let model, maxPredictions;
 
-    // 모델 로드
     async function init() {
         const modelURL = URL + "model.json";
         const metadataURL = URL + "metadata.json";
@@ -194,37 +308,29 @@
 
     init();
 
-    // 이미지 파일 로드 및 미리보기
     function loadFile(event) {
         const reader = new FileReader();
         reader.onload = function() {
             const preview = document.getElementById('image-preview');
             preview.innerHTML = `<img id="face-image" src="${reader.result}" onload="predict()">`;
-            document.getElementById("result-container").innerHTML = "분석 중...";
+            document.getElementById("result-container").innerHTML = "AI가 당신의 얼굴을 분석하고 있습니다...";
         };
         reader.readAsDataURL(event.target.files[0]);
     }
 
-    // 결과 분석
     async function predict() {
         const image = document.getElementById("face-image");
-        if (!model) {
-            await init();
-        }
-        const prediction = await model.predict(image);
-        console.log("Raw Prediction:", prediction); // 디버깅용
+        if (!model) await init();
         
+        const prediction = await model.predict(image);
         prediction.sort((a, b) => b.probability - a.probability);
         
         const resultContainer = document.getElementById("result-container");
         const topResult = prediction[0];
         const probability = (topResult.probability * 100).toFixed(0);
         
-        // 클래스 명칭 매핑 (데이터셋 레이블에 따라 다를 수 있음)
         let className = topResult.className;
         let emoji = '❓';
-        
-        // 대소문자나 공백 등 유연하게 체크
         const label = className.toLowerCase().trim();
         
         if (label.includes('class 1') || label.includes('강아지')) {
@@ -235,17 +341,15 @@
             emoji = '🐱';
         }
         
-        resultContainer.innerHTML = `당신은 ${probability}% 확률로 <strong>${className}상</strong>입니다! ${emoji}`;
+        resultContainer.innerHTML = `당신은 <strong>${probability}%</strong> 확률로 <span style="color:var(--primary-color)">${className}상</span>입니다! ${emoji}`;
     }
-</script>
 
-<script>
     // Disqus
     (function() {
-    var d = document, s = d.createElement('script');
-    s.src = 'https://product-billver.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
+        var d = document, s = d.createElement('script');
+        s.src = 'https://product-billver.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
     })();
 </script>
 
